@@ -1,7 +1,8 @@
-DAYS = $(wildcard 0*/main.out) $(wildcard 1*/main.out)
+SRCFILES = $(wildcard 0*/*.c) $(wildcard 1*/*.c)
+DSTFILES = $(SRCFILES:.c=.out)
 
 .PHONY: all
-all: $(DAYS)
+all: $(DSTFILES)
 
 %.out: %.c utils.c utils.h
 	@clang -o $@ utils.c $<
