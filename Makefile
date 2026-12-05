@@ -5,5 +5,5 @@ DSTFILES = $(SRCFILES:.c=.out)
 all: $(DSTFILES)
 
 %.out: %.c utils.c utils.h
-	@clang -o $@ utils.c $<
+	@clang -o $@ utils.c -lm $<
 
