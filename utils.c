@@ -1,4 +1,5 @@
 #include "utils.h"
+#include <stdlib.h>
 
 FILE *open_input(int argc, char **argv) {
     if (argc < 2) {
@@ -27,3 +28,38 @@ int close_input(FILE *input) {
     }
     return result;
 }
+
+ringbuf_t *ringbuf_init(size_t capacity) {
+    ringbuf_t *ringbuf = malloc(sizeof(ringbuf_t));
+    ringbuf->values = malloc(sizeof(size_t) * capacity);
+    ringbuf->capacity = capacity;
+    ringbuf->head = 0;
+    ringbuf->tail = 0;
+    return ringbuf;
+}
+
+void ringbuf_free(ringbuf_t *ringbuf) {
+    free(ringbuf->values);
+    free(ringbuf);
+}
+
+bool ringbuf_empty(ringbuf_t *ringbuf) {
+    return ringbuf->head == ringbuf->tail;
+}
+
+size_t ringbuf_len(ringbuf_t *ringbuf) {
+    return (ringbuf->tail + ringbuf->capacity - ringbuf->head) % ringbuf->capacity;
+}
+
+bool ringbuf_push_back(ringbuf_t *ringbuf, size_t value) {
+    if ((ringbuf->tail + 1) % ringbuf->capacity == ringbuf->head) {
+        return false;
+    }
+    ringbuf->values[ringbuf->tail++] = value;
+    return true;
+}
+
+size_t ringbuf_pop_front(ringbuf_t *ringbuf) {
+    return ringbuf->values[ringbuf->head++];
+}
+
