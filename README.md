@@ -1,6 +1,6 @@
 # Advent of Code 2026
 
-In C without dependencies
+In C, with dependency on z3
 
 To run a day's problem:
 ```sh
