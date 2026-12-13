@@ -63,3 +63,36 @@ size_t ringbuf_pop_front(ringbuf_t *ringbuf) {
     return ringbuf->values[ringbuf->head++];
 }
 
+dringbuf_t *dringbuf_init(size_t capacity) {
+    dringbuf_t *ringbuf = malloc(sizeof(dringbuf_t));
+    ringbuf->values = malloc(sizeof(__uint128_t) * capacity);
+    ringbuf->capacity = capacity;
+    ringbuf->head = 0;
+    ringbuf->tail = 0;
+    return ringbuf;
+}
+
+void dringbuf_free(dringbuf_t *ringbuf) {
+    free(ringbuf->values);
+    free(ringbuf);
+}
+
+bool dringbuf_empty(dringbuf_t *ringbuf) {
+    return ringbuf->head == ringbuf->tail;
+}
+
+size_t dringbuf_len(dringbuf_t *ringbuf) {
+    return (ringbuf->tail + ringbuf->capacity - ringbuf->head) % ringbuf->capacity;
+}
+
+bool dringbuf_push_back(dringbuf_t *ringbuf, __uint128_t value) {
+    if ((ringbuf->tail + 1) % ringbuf->capacity == ringbuf->head) {
+        return false;
+    }
+    ringbuf->values[ringbuf->tail++] = value;
+    return true;
+}
+
+__uint128_t dringbuf_pop_front(dringbuf_t *ringbuf) {
+    return ringbuf->values[ringbuf->head++];
+}
